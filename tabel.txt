@@ -1,0 +1,41 @@
+CREATE DATABASE IF NOT EXISTS buku_tamu CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE buku_tamu;
+
+-- users (untuk login)
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role VARCHAR(30) NOT NULL DEFAULT 'admin',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- tamu (data tamu)
+CREATE TABLE IF NOT EXISTS tamu (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nama VARCHAR(150) NOT NULL,
+  organisasi VARCHAR(150),
+  alamat VARCHAR(255),
+  telepon VARCHAR(50),
+  email VARCHAR(120),
+  nik VARCHAR(50),
+  ktp_path VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- janji (detail janji)
+CREATE TABLE IF NOT EXISTS janji (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  tamu_id INT NULL,
+  token VARCHAR(64) UNIQUE,
+  tanggal_waktu DATETIME,
+  durasi VARCHAR(50),
+  bertemu_dengan VARCHAR(150),
+  keperluan TEXT,
+  status ENUM('Done','Approved','Pending','Declined','Process') DEFAULT 'Pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (tamu_id) REFERENCES tamu(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- contoh data admin (masukkan password nanti atau gunakan init script)
+-- INSERT INTO users (username, password) VALUES ('admin', '<hash>');

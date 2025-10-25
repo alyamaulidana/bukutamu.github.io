@@ -1,0 +1,351 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header img {
+  height: 50px;
+  margin-right: 10px;
+}
+header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background-image: url("./img/beranda.jpeg");
+  background-size: cover;
+  background-position: center;
+  height: 180px; /* Sesuaikan tinggi sesuai kebutuhan */
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px black;
+}
+.banner-overlay {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 32px 40px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  max-width: 50%; /* Batasi lebar overlay agar tidak menutupi gambar */
+  text-align: left;
+}
+.banner-overlay h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.banner-overlay p {
+  margin: 0;
+  font-size: 1rem;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    #1a237e 38%,
+    rgba(26, 35, 126, 0.7) 55%,
+    rgba(255, 152, 0, 0.7) 80%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0.65; /* Lebih transparan agar gambar sekolah lebih terlihat */
+  z-index: 1;
+  border-radius: 8px;
+}
+.buttons {
+  margin: 20px;
+}
+.buttons button {
+  padding: 10px 20px;
+  margin-right: 10px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.buat {
+  background-color: #4b77be;
+}
+.cek {
+  background-color: #a6a23c;
+}
+.checkin {
+  background-color: #2ecc71;
+}
+.checkout {
+  background-color: #e74c3c;
+}
+.status {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px;
+}
+.status div {
+  background: white;
+  padding: 15px;
+  text-align: center;
+  border-radius: 5px;
+  width: 100px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+.daftar-tamu {
+  margin: 20px;
+}
+.tamu {
+  background: white;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Cek Janji Css - khusus untuk cek_janji.php */
+body.cek-janji {
+  background: #f4f6fa;
+}
+body.cek-janji .cek-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+body.cek-janji .cek-header {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+body.cek-janji .cek-status {
+  font-size: 0.9rem;
+  padding: 2px 12px;
+  border-radius: 12px;
+  background: #e3eafc;
+  color: #1a237e;
+  display: inline-block;
+}
+body.cek-janji .cek-token {
+  font-family: monospace;
+  background: #f8f9fa;
+  border-radius: 6px;
+  padding: 6px 12px;
+}
+body.cek-janji .cek-btn {
+  min-width: 90px;
+}
+body.cek-janji .cek-label {
+  font-weight: 500;
+}
+body.cek-janji .cek-detail {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+body.cek-janji .cek-detail:hover {
+  box-shadow: 0 4px 16px #0002;
+}
+body.cek-janji .cek-detail .row {
+  align-items: center;
+}
+body.cek-janji .cek-detail .col {
+  font-size: 1.1rem;
+}
+body.cek-janji .cek-detail .cek-status {
+  margin-bottom: 6px;
+}
+
+body.checkout-page {
+  background: #f4f6fa;
+}
+body.checkout-page .checkout-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+body.checkout-page .checkout-header {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+body.checkout-page .checkout-list {
+  margin-top: 24px;
+}
+body.checkout-page .checkout-item {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #0001;
+  padding: 18px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body.checkout-page .checkout-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e3eafc;
+  color: #1a237e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-right: 16px;
+}
+body.checkout-page .checkout-info {
+  flex: 1;
+}
+body.checkout-page .checkout-nama {
+  font-weight: 600;
+}
+body.checkout-page .checkout-instansi {
+  font-size: 0.95rem;
+  color: #888;
+}
+body.checkout-page .checkout-checkin {
+  text-align: right;
+}
+body.checkout-page .checkout-checkin small {
+  color: #888;
+}
+body.checkout-page .btn-checkout {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 18px;
+  font-weight: 500;
+}
+body.checkout-page .btn-checkout:hover {
+  background: #c0392b;
+}
+/* Login Page Custom Style */
+body.login-bg {
+    background: linear-gradient(135deg, #4e73df 0%, #3757c2 100%);
+    min-height: 100vh;
+}
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.login-card {
+    display: flex;
+    width: 900px;
+    max-width: 98vw;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(44,62,80,0.18);
+}
+.login-left {
+    flex: 1.1;
+    background: url('./img/login-book.jpg') center center/cover no-repeat;
+    min-height: 420px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.login-img-overlay {
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.08);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+.login-img-title {
+    color: #fff;
+    font-size: 1.1rem;
+    margin: 24px 0 0 24px;
+    text-shadow: 0 2px 8px #0006;
+    letter-spacing: 1px;
+}
+.login-right {
+    flex: 1.2;
+    background: #fff;
+    padding: 48px 36px 36px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.login-title {
+    font-size: 2rem;
+    font-weight: 500;
+    color: #343a40;
+    margin-bottom: 8px;
+    text-align: center;
+}
+.login-subtitle {
+    color: #6c757d;
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 28px;
+}
+.login-input {
+    border-radius: 30px;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    border: 1px solid #e3e6f0;
+    background: #f8f9fc;
+    margin-bottom: 8px;
+}
+.login-btn {
+    background: #4e73df;
+    color: #fff;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border: none;
+    transition: background 0.2s;
+}
+.login-btn:hover {
+    background: #3757c2;
+}
+.login-link {
+    color: #4e73df;
+    text-decoration: none;
+    font-size: 1rem;
+}
+.login-link:hover {
+    text-decoration: underline;
+}
+@media (max-width: 800px) {
+    .login-card { flex-direction: column; width: 98vw; }
+    .login-left { min-height: 180px; }
+    .login-right { padding: 32px 16px; }
+}
